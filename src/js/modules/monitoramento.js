@@ -1,7 +1,7 @@
 export const name = 'MONITORAMENTO';
 
 /* ==========================================================================
-   WAKE LOCK API E TIMER DE INATIVIDADE (IDLE REFRESH)
+   WAKE LOCK API E TIMER DE INATIVIDADE (IDLE REFRESH)  
    ========================================================================== */
 let wakeLock = null;
 let monitorIdleTimer = null;
