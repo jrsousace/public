@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - EletraLog TMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0B0E11; color: #D1D1D1; font-family: 'Inter', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-card { background: #1A1D21; padding: 40px; border-radius: 8px; border: 1px solid #2D3238; width: 350px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        h1 { color: #00D4FF; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 1px; }
+        h1 span { color: #FF8200; font-weight: 300; }
+        input { width: 100%; padding: 12px; margin-bottom: 15px; background: #0B0E11; border: 1px solid #2D3238; color: white; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #00D4FF; border: none; color: #0B0E11; font-weight: bold; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #00b8dd; }
+        .error { color: #FF3131; font-size: 0.8rem; margin-top: 10px; display: none; }
+        .hint { margin-top: 20px; font-size: 0.7rem; color: #555; }
+        #loading { display: none; color: #00D4FF; margin-top: 10px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h1>Eletra<span>Log</span></h1>
+        <input type="text" id="email" placeholder="Login / 登录">
+        <input type="password" id="pass" placeholder="Password / 密码">
+        <button id="btn-entrar" onclick="performLogin()">ENTRAR / 进入</button>
+        <div id="loading">Autenticando com segurança...</div>
+        <div id="error-msg" class="error">Access Denied. Please check your credentials. / 访问被拒绝。请检查您的凭据。</div>
+        <div class="hint">Restricted access for authorized personnel only. / 限制性访问仅限授权人员。</div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script>
+        // CONFIGURAÇÃO TMS-ELETRALOG
+        const firebaseConfig = {
+            apiKey: "AIzaSyAQZ4Y9iGfcPeaf6NFZZX3gALakU_xGGjU",
+            authDomain: "tms-eletralog.firebaseapp.com",
+            projectId: "tms-eletralog",
+            storageBucket: "tms-eletralog.firebasestorage.app",
+            messagingSenderId: "991352143892",
+            appId: "1:991352143892:web:f78ca71eae64756ed22701",
+            measurementId: "G-L9S0C2ZQ5E"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        async function performLogin() {
+            let email = document.getElementById('email').value.trim(); // Mudou para let
+            const p = document.getElementById('pass').value.trim();
+            const btn = document.getElementById('btn-entrar');
+            const load = document.getElementById('loading');
+            const err = document.getElementById('error-msg');
+            if(!email || !p) {
+                err.innerText = "Preencha login e senha.";
+                err.style.display = 'block';
+                return;
+            }
+            // Se o usuário não incluir o domínio, adiciona automaticamente
+            if (!email.includes('@')) {
+                email = email + '@eletraenergy.com';
+            }
+            btn.disabled = true;
+            load.style.display = 'block';
+            err.style.display = 'none';
+            try {
+                // Autenticação Real no Servidor da Google
+                await auth.signInWithEmailAndPassword(email, p);
+                // Sucesso! Redireciona para o sistema.
+                window.location.href = 'index.html';
+            } catch (error) {
+                console.error("Erro Auth:", error.code);
+                err.style.display = 'block';
+                // Tratamento amigável de erros
+                if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
+                    err.innerText = "E-mail ou senha incorretos.";
+                } else if (error.code === 'auth/invalid-email') {
+                    err.innerText = "Formato de e-mail inválido.";
+                } else {
+                    err.innerText = "Erro ao tentar conectar. Tente novamente.";
+                }
+                
+                btn.disabled = false;
+                load.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

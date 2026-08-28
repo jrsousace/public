@@ -1,0 +1,373 @@
+:root{
+    --eletra-aqua: #00D4FF;
+    --eletra-orange: #FF8200;
+    --bg-petroleo: #0B0E11;
+    --bg-asfalto: #1A1D21;
+    --border-color: #2D3238;
+    --text-silver: #D1D1D1;
+    --text-white: #FFFFFF;
+}
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-petroleo);
+    color: var(--text-silver);
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Novo container da página */
+.page-container-gestao {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+}
+
+.gestao-main-title {
+    text-align: center;
+    color: var(--eletra-aqua);
+    padding: 15px 0;
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.top-bar-gestao {
+    background-color: var(--bg-asfalto);
+    padding: 20px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    width: 300px;
+    flex-shrink: 0;
+}
+
+/* Ajustes para a barra superior */
+.top-bar-gestao {
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.control-group {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    flex-wrap: nowrap;
+}
+
+#step-processo {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    flex-grow: 1;
+}
+
+.control-item {
+    display: flex;
+    flex-direction: column;
+}
+.control-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 0.7rem;
+    color: var(--eletra-orange);
+    text-transform: uppercase;
+}
+
+input[type="text"], select, button {
+    padding: 8px;
+    background: var(--bg-petroleo);
+    border: 1px solid var(--border-color);
+    color: var(--text-white);
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 0.8rem;
+}
+
+input[type="text"], select {
+    margin-bottom: 5px;
+}
+
+button {
+    background-color: var(--eletra-aqua);
+    color: var(--bg-petroleo);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+button:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+.btn-danger {
+    background-color: transparent;
+    border-color: var(--eletra-orange);
+    color: var(--eletra-orange);
+}
+
+.btn-danger:hover {
+    background-color: var(--eletra-orange);
+    color: white;
+}
+
+/* Área principal do fluxograma */
+.main-content-gestao {
+    flex-grow: 1;
+    display: flex;
+    gap: 20px;
+    padding: 25px;
+    overflow: hidden;
+}
+
+.flowchart-area {
+    display: block; /* Altera para empilhar as raias verticalmente */
+    gap: 10px;
+    overflow-y: auto; /* A rolagem principal agora é vertical */
+    padding: 15px;
+    background: var(--bg-petroleo);
+    border-radius: 4px;
+    flex-grow: 1; /* Faz o container ocupar o espaço vertical restante */
+}
+
+.swimlane {
+    width: 100%; /* Raia ocupa a largura total */
+    background-color: var(--bg-asfalto);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    margin-bottom: 15px; /* Espaço entre as raias */
+}
+
+.swimlane-header {
+    background-color: #2c3e50;
+    color: var(--text-white);
+    padding: 10px;
+    font-weight: bold;
+    border-radius: 4px 4px 0 0;
+}
+.swimlane-header {
+    display: flex; justify-content: space-between; align-items: center;
+}
+
+.swimlane-content {
+    display: flex; /* Faz o conteúdo (etapas) fluir horizontalmente */
+    gap: 10px;
+    padding: 15px;
+    overflow-x: auto; /* Adiciona scroll horizontal DENTRO da raia */
+    background: rgba(0,0,0,0.2);
+    margin: 0 0 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Efeito visual ao arrastar sobre uma área válida */
+.drag-over {
+    outline: 2px dashed var(--eletra-aqua);
+    outline-offset: -5px;
+}
+
+/* Estilos para a hierarquia de blocos */
+.etapa-block {
+    background-color: rgba(0, 212, 255, 0.05);
+    border-left: 3px solid var(--eletra-aqua);
+    padding: 15px;
+    border-radius: 8px; /* Cantos mais arredondados para o símbolo de processo */
+    min-width: 280px; /* Largura mínima para cada etapa */
+    flex-shrink: 0; /* Impede que as etapas encolham */
+    position: relative;
+}
+
+.etapa-title {
+    color: var(--eletra-aqua);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+    text-align: center;
+}
+
+.tarefa-block {
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    background-color: rgba(255, 130, 0, 0.05);
+    border-left: 3px solid var(--eletra-orange);
+    /* Símbolo de Documento */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), 75% 100%, 0 calc(100% - 15px));
+}
+
+.tarefa-title {
+    color: var(--eletra-orange);
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0 0 8px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.flow-block {
+    padding: 8px 20px;
+    margin-bottom: 5px;
+    margin-left: 15px;
+    font-size: 0.9rem;
+    color: var(--text-silver);
+    background: var(--bg-petroleo);
+    border: 1px solid var(--border-color);
+    transform: skew(-20deg); /* Símbolo de Input/Output */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.flow-block:hover {
+    background: #25292d;
+    border-color: var(--eletra-aqua);
+    color: white;
+}
+
+/* Desfaz a inclinação para o conteúdo interno do paralelogramo */
+.flow-block > span {
+    transform: skew(20deg);
+}
+
+/* Estilo para os botões de remover */
+.remove-btn {
+    background: rgba(255, 49, 49, 0.2);
+    border: 1px solid #FF3131;
+    color: #FF3131;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    line-height: 18px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    margin-left: 10px;
+    opacity: 0.5;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.remove-btn:hover {
+    background: #FF3131;
+    color: white;
+    opacity: 1;
+}
+
+/* --- NOVOS SÍMBOLOS PARA ETAPAS --- */
+.simbolo-decisao {
+    width: 200px;
+    height: 200px;
+    min-width: 200px;
+    background-color: rgba(255, 130, 0, 0.05);
+    border: none;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    box-sizing: border-box;
+}
+.simbolo-decisao .etapa-title {
+    color: var(--eletra-orange);
+}
+
+.simbolo-inicio_fim {
+    border-radius: 50px; /* Cria a elipse/cápsula */
+    background-color: rgba(57, 255, 20, 0.05);
+    border-left-color: #39FF14;
+}
+.simbolo-inicio_fim .etapa-title {
+    color: #39FF14;
+}
+
+.simbolo-documento {
+    background-color: rgba(156, 220, 254, 0.05);
+    border-left-color: #9cdcfe;
+    /* Efeito de "página dobrada" */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+}
+.simbolo-documento .etapa-title {
+    color: #9cdcfe;
+}
+/* --- GUIA TEXTUAL (SIDEBAR ESQUERDA) --- */
+.text-guide-sidebar {
+    width: 400px;
+    min-width: 400px;
+    background-color: var(--bg-asfalto);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 20px;
+    height: 100%;
+    overflow-y: auto;
+    color: #ccc;
+}
+
+.text-guide-sidebar h3 {
+    color: var(--eletra-aqua);
+    margin: 0 0 15px 0;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.text-guide-sidebar pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.text-guide-sidebar code {
+    font-family: 'Fira Code', 'Courier New', Courier, monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.guide-block {
+    padding-left: calc(var(--indent-level, 0) * 20px);
+}
+
+.guide-draggable {
+    cursor: grab;
+    transition: background-color 0.2s;
+}
+.guide-draggable:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.remove-icon-text {
+    color: #FF3131;
+    cursor: pointer;
+    font-weight: bold;
+    opacity: 0.5;
+}
+
+.guide-raia {
+    color: #c586c0; /* Roxo para a palavra-chave 'raia' */
+}
+
+.guide-etapa {
+    color: #9cdcfe; /* Azul claro para 'etapa' */
+}
+
+.guide-tarefa {
+    color: #ce9178; /* Laranja para 'tarefa' */
+}
+
+.guide-rotina {
+    color: #b5cea8; /* Verde para 'rotina' */
+}
+
+.guide-name {
+    color: #dcdcaa; /* Amarelo para os nomes */
+}

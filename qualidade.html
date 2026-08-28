@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eletra Energy - Qualificação de Fornecedores</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="src/css/qualidade_style.css">
+
+</head>
+<body>
+    <aside id="sidebar">
+        <div class="logo-area" data-action="go-home">
+            <h1>Eletra <span>Qualidade</span></h1>
+        </div>
+        <div class="logout-container">
+            <button class="logout-btn" data-action="logout">
+                <i class="fa-solid fa-power-off"></i> SAIR / LOGOUT
+            </button>
+        </div>
+        <nav id="sidebar-nav" class="nav-container"></nav>
+        <div id="google_translate_element" style="display:none !important;"></div>
+    </aside>
+
+    <main id="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <h2>Painel de Análise e Qualificação</h2>
+                <div class="breadcrumb">Sistemas Eletra Energy</div>
+            </div>
+            <div class="topbar-right">
+                <div id="topbar-lang" class="lang-selector"></div>
+                <div class="user-display" id="user-display">Carregando...</div>
+            </div>
+        </header>
+        <div class="workspace" id="workspace"></div>
+    </main>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Core App (Autenticação) -->
+    <script src="src/js/core/app.js"></script>
+    
+    <!-- Módulo Qualidade -->
+    <script src="src/js/modules/qualidade.js"></script>
+    
+    <!-- Módulo Eletra EA (Avaliação e Cartas) -->
+    <script src="src/js/modules/eletra-ea.js"></script>
+
+    <!-- Google Translate -->
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script></body>
+</html>
